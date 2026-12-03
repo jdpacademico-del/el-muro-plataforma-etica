@@ -1385,7 +1385,7 @@ async function loadMetricasAdmin() {
     if (!adminState.isDemoMode && SUPABASE_CONFIG.isConfigured) {
       const nowIso = new Date().toISOString();
 
-      // 1. Posts activos (vigentes en ciclo 48h)
+      // 1. Posts activos (vigentes en ciclo de 7 días)
       const { count: countActivos } = await supabase
         .from('publicaciones')
         .select('*', { count: 'exact', head: true })
@@ -1393,7 +1393,7 @@ async function loadMetricasAdmin() {
         .gt('expires_at', nowIso);
       activos = countActivos || 0;
 
-      // 2. Posts expirados (completaron 48h)
+      // 2. Posts expirados (completaron 7 días)
       const { count: countExpirados } = await supabase
         .from('publicaciones')
         .select('*', { count: 'exact', head: true })

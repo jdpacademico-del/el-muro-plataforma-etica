@@ -5,7 +5,7 @@
  * ==============================================================================
  * Renderiza el HTML de cada publicación respetando al 100% el diseño visual estilo iOS:
  * - Esquinas hiper-redondeadas (rounded-3xl), bordes sutiles y blur translúcido.
- * - Contador de expiración regresivo de ciclo 48 horas.
+ * - Contador de expiración regresivo de ciclo 7 días.
  * - Barra interactiva de los 6 emojis de reacciones con estados activos.
  * - Botones de compartir URL y reporte comunitario.
  */
@@ -45,7 +45,7 @@ export function getTagEmoji(tag) {
 }
 
 /**
- * Calcula el tiempo restante antes de que la publicación expire (48 horas)
+ * Calcula el tiempo restante antes de que la publicación expire (7 días)
  * @param {string} expiresAtIso 
  * @param {string} createdAtIso 
  * @returns {string} Texto formateado de tiempo restante
@@ -56,9 +56,9 @@ export function formatExpirationCountdown(expiresAtIso, createdAtIso) {
   if (expiresAtIso) {
     targetTime = new Date(expiresAtIso).getTime();
   } else if (createdAtIso) {
-    targetTime = new Date(createdAtIso).getTime() + (48 * 3600 * 1000);
+    targetTime = new Date(createdAtIso).getTime() + (7 * 24 * 3600 * 1000);
   } else {
-    return '⏳ 48h restantes';
+    return '⏳ 7d restantes';
   }
 
   const now = Date.now();
@@ -72,10 +72,12 @@ export function formatExpirationCountdown(expiresAtIso, createdAtIso) {
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
 
-  if (hours > 24) {
+  if (hours >= 24) {
     const days = Math.floor(hours / 24);
     const remHours = hours % 24;
-    return `⏳ ${days}d ${remHours}h restantes`;
+    return remHours > 0
+      ? `⏳ ${days}d ${remHours}h restantes`
+      : `⏳ ${days}d restantes`;
   }
 
   if (hours > 0) {
@@ -177,7 +179,7 @@ export function renderPostCard(post, options = {}) {
         <div class="flex items-center gap-1.5 flex-wrap">
           ${tagsBadgesHtml}
         </div>
-        <span class="text-[11px] font-bold text-slate-400 whitespace-nowrap" title="Expira automáticamente en 48h">
+        <span class="text-[11px] font-bold text-slate-400 whitespace-nowrap" title="Expira automáticamente en 7 días">
           ${countdownText}
         </span>
       </div>

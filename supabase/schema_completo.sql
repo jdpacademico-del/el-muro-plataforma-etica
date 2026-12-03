@@ -71,7 +71,7 @@ CREATE TABLE IF NOT EXISTS instituciones (
     created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now())
 );
 
--- 3.2. Publicaciones efímeras (48h)
+-- 3.2. Publicaciones efímeras (7 días)
 CREATE TABLE IF NOT EXISTS publicaciones (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     institucion_id UUID NOT NULL REFERENCES instituciones(id) ON DELETE RESTRICT,
@@ -83,7 +83,7 @@ CREATE TABLE IF NOT EXISTS publicaciones (
     visitor_id_hash TEXT NOT NULL,
     estado estado_publicacion NOT NULL DEFAULT 'publicada',
     created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now()),
-    expires_at TIMESTAMPTZ NOT NULL DEFAULT (timezone('utc', now()) + INTERVAL '48 hours'),
+    expires_at TIMESTAMPTZ NOT NULL DEFAULT (timezone('utc', now()) + INTERVAL '7 days'),
     reportes_count INT NOT NULL DEFAULT 0,
 
     CONSTRAINT check_titulo_no_vacio CHECK (length(trim(titulo)) > 0),
@@ -370,7 +370,7 @@ BEGIN
         COALESCE(p_visitor_id_hash, 'anonimo'),
         'publicada',
         timezone('utc', now()),
-        timezone('utc', now()) + INTERVAL '48 hours'
+        timezone('utc', now()) + INTERVAL '7 days'
     )
     RETURNING * INTO v_nueva;
 

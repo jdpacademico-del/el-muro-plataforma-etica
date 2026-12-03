@@ -530,7 +530,7 @@ export async function createPost(postData) {
       etiquetas: cleanEtiquetas,
       estado: 'publicada',
       created_at: new Date().toISOString(),
-      expires_at: new Date(Date.now() + 48 * 3600 * 1000).toISOString(),
+      expires_at: new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString(),
       reportes_count: 0,
       total_reacciones: 0,
       reacciones_detalle: {}
