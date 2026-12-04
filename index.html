@@ -117,6 +117,13 @@
           <span class="absolute left-3 top-2.5 text-slate-400 text-xs">🔍</span>
         </div>
 
+        <!-- Botón Lupa Buscador (solo móvil) -->
+        <button id="btn-mobile-search" type="button" class="md:hidden p-2 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-orange-50 dark:hover:bg-slate-700 transition-all flex items-center justify-center" aria-label="Buscar publicaciones">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+
         <!-- Indicador de Conectados Dinámico -->
         <div class="flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-800 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full shrink-0">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -133,6 +140,20 @@
         <!-- Botón Hamburguesa (solo móvil) -->
         <button id="btn-mobile-menu" class="lg:hidden p-2 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-orange-50 dark:hover:bg-slate-700 transition-all text-lg" aria-label="Abrir menú de navegación">
           ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de Búsqueda Desplegable (solo móvil) -->
+    <div id="mobile-search-panel" class="md:hidden hidden border-t border-orange-100/60 dark:border-slate-800 px-4 py-2.5">
+      <div class="max-w-7xl mx-auto flex items-center gap-2">
+        <div class="relative flex-1">
+          <input type="search" id="input-buscar-movil" placeholder="Buscar publicaciones..."
+            class="w-full bg-slate-100/80 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 rounded-full py-2 pl-9 pr-4 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-orange-400/30 focus:border-orange-400 transition-all dark:text-slate-200">
+          <span class="absolute left-3 top-2.5 text-slate-400 text-xs pointer-events-none">🔍</span>
+        </div>
+        <button id="btn-close-mobile-search" type="button" class="p-2 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-slate-700 transition-all text-xs font-bold shrink-0" aria-label="Cerrar búsqueda">
+          ✕
         </button>
       </div>
     </div>

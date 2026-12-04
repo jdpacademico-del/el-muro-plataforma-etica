@@ -537,15 +537,48 @@ function setupEventListeners() {
   const btnTheme = document.getElementById('btn-theme-toggle');
   btnTheme?.addEventListener('click', toggleTema);
 
-  // 2. Buscador en tiempo real con Debounce
+  // 2. Buscador en tiempo real con Debounce (Escritorio y Móvil sincronizados)
   const inputBuscar = document.getElementById('input-buscar');
+  const inputBuscarMovil = document.getElementById('input-buscar-movil');
+  const btnMobileSearch = document.getElementById('btn-mobile-search');
+  const mobileSearchPanel = document.getElementById('mobile-search-panel');
+  const btnCloseMobileSearch = document.getElementById('btn-close-mobile-search');
   let debounceTimeout = null;
-  inputBuscar?.addEventListener('input', (e) => {
+
+  function handleSearchInput(rawValue) {
+    if (inputBuscar && inputBuscar.value !== rawValue) {
+      inputBuscar.value = rawValue;
+    }
+    if (inputBuscarMovil && inputBuscarMovil.value !== rawValue) {
+      inputBuscarMovil.value = rawValue;
+    }
+
     clearTimeout(debounceTimeout);
     debounceTimeout = setTimeout(() => {
-      state.searchQuery = e.target.value.trim();
+      state.searchQuery = rawValue.trim();
       reloadFeed();
     }, 280);
+  }
+
+  inputBuscar?.addEventListener('input', (e) => handleSearchInput(e.target.value));
+  inputBuscarMovil?.addEventListener('input', (e) => handleSearchInput(e.target.value));
+
+  btnMobileSearch?.addEventListener('click', () => {
+    if (!mobileSearchPanel) return;
+    mobileSearchPanel.classList.remove('hidden');
+    inputBuscarMovil?.focus();
+  });
+
+  btnCloseMobileSearch?.addEventListener('click', () => {
+    const hadActiveFilter = Boolean(state.searchQuery || inputBuscar?.value.trim() || inputBuscarMovil?.value.trim());
+    clearTimeout(debounceTimeout);
+    if (inputBuscar) inputBuscar.value = '';
+    if (inputBuscarMovil) inputBuscarMovil.value = '';
+    mobileSearchPanel?.classList.add('hidden');
+    if (hadActiveFilter) {
+      state.searchQuery = '';
+      reloadFeed();
+    }
   });
 
   // 3. Botones de filtro de categorías
